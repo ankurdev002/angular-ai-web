@@ -1,0 +1,68 @@
+<div>
+  @if (isOpen) {
+    <div class="overlay" (click)="onClose()"></div>
+  }
+
+  @if (isOpen) {
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <app-energy-icon [size]="32" class="logo-icon" />
+          <span class="logo-text">Energy</span>
+        </div>
+        <button class="close-btn" (click)="onClose()" aria-label="Close sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        @for (item of menuItems; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            class="nav-item"
+            (click)="onClose()"
+          >
+            <span class="nav-icon">
+              @switch (item.icon) {
+                @case ('home') {
+                  <app-home-icon [isActive]="false" />
+                }
+                @case ('dashboard') {
+                  <app-dashboard-icon [isActive]="false" />
+                }
+                @case ('settings') {
+                  <app-settings-icon [isActive]="false" />
+                }
+                @case ('profile') {
+                  <app-profile-icon [isActive]="false" />
+                }
+                @case ('messages') {
+                  <app-messages-icon [isActive]="false" />
+                }
+                @case ('analytics') {
+                  <app-analytics-icon [isActive]="false" />
+                }
+              }
+            </span>
+            <span class="nav-label">{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">JD</div>
+          <div class="user-info">
+            <div class="user-name">John Doe</div>
+            <div class="user-email">john@example.com</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  }
+</div>

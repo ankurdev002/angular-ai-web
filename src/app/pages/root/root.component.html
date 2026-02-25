@@ -1,0 +1,144 @@
+<div class="root-container" [class.loaded]="isLoaded()">
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Powered by Advanced AI & LLM
+      </div>
+
+      <h1 class="hero-title">
+        Create Stunning Videos
+        <span class="gradient-text">With AI Magic</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Transform your ideas into professional videos using cutting-edge AI technology. No editing
+        skills required.
+      </p>
+
+      <div class="cta-buttons">
+        <button class="btn btn-primary">
+          <span>Start Creating</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M7.5 15L12.5 10L7.5 5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button class="btn btn-secondary">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" />
+            <path d="M8 7L13 10L8 13V7Z" fill="currentColor" />
+          </svg>
+          <span>Watch Demo</span>
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">10M+</div>
+          <div class="stat-label">Videos Created</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">500K+</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">4.9/5</div>
+          <div class="stat-label">User Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Video Preview -->
+    <div class="hero-visual">
+      <div class="video-frame">
+        <div class="frame-glow"></div>
+        <div class="frame-content">
+          <div class="ai-processing">
+            @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+              <div class="processing-line" [style.animation-delay]="i * 0.1 + 's'"></div>
+            }
+          </div>
+          <div class="play-button">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="28" stroke="url(#playGradient)" stroke-width="2" />
+              <path d="M23 18L42 30L23 42V18Z" fill="url(#playGradient)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Elements -->
+      <div class="floating-element element-1">
+        <app-camera-icon />
+      </div>
+      <div class="floating-element element-2">
+        <app-sparkle-icon />
+      </div>
+      <div class="floating-element element-3">
+        <app-robot-icon />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="features-grid">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div class="feature-card" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="feature-icon">
+            @switch (feature.icon) {
+              @case ('ai') {
+                <app-ai-chip-icon />
+              }
+              @case ('lightning') {
+                <app-lightning-icon />
+              }
+              @case ('palette') {
+                <app-palette-icon />
+              }
+              @case ('rocket') {
+                <app-rocket-icon />
+              }
+            }
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- SVG Gradients -->
+  <svg width="0" height="0" style="position: absolute">
+    <defs>
+      <linearGradient id="playGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop
+          offset="0%"
+          [attr.style]="'stop-color: var(--theme-primary, #42b883); stop-opacity: 1'"
+        />
+        <stop
+          offset="100%"
+          [attr.style]="'stop-color: var(--theme-secondary, #35495e); stop-opacity: 1'"
+        />
+      </linearGradient>
+    </defs>
+  </svg>
+</div>

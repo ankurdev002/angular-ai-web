@@ -1,0 +1,138 @@
+<div class="theme-switcher">
+  <button class="theme-btn" (click)="togglePanel()" aria-label="Theme settings">
+    @if (!themeService.isDark()) {
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    } @else {
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    }
+  </button>
+
+  @if (isOpen()) {
+    <div class="theme-panel">
+      <div class="panel-header">
+        <h3>Theme Settings</h3>
+        <button class="close-btn" (click)="togglePanel()" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="panel-content">
+        <div class="mode-toggle">
+          <span class="label">Dark Mode</span>
+          <button
+            [class.active]="themeService.isDark()"
+            class="toggle"
+            (click)="themeService.toggleDark()"
+            aria-label="Toggle dark mode"
+          >
+            <span class="toggle-slider"></span>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+          <h4 class="section-title">Color Themes</h4>
+          <div class="theme-grid">
+            @for (theme of themePresets; track theme.name) {
+              <button
+                [class.active]="themeService.currentTheme().name === theme.name"
+                class="theme-card"
+                (click)="selectTheme(theme)"
+              >
+                <div class="theme-preview" [style.background]="theme.gradient"></div>
+                <span class="theme-name">{{ theme.name }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+          <button class="custom-toggle" (click)="toggleCustom()">
+            <span>Custom Theme</span>
+            <svg
+              [class.open]="showCustom()"
+              class="chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          @if (showCustom()) {
+            <div class="custom-section">
+              <div class="custom-layout">
+                <div class="color-inputs">
+                  <label>
+                    <span>Primary Color</span>
+                    <div class="color-input-wrapper">
+                      <input
+                        [(ngModel)]="themeService.customPrimary"
+                        type="color"
+                        class="color-input"
+                      />
+                      <input
+                        [ngModel]="themeService.customPrimary()"
+                        (ngModelChange)="themeService.customPrimary.set($event)"
+                        type="text"
+                        class="color-text"
+                      />
+                    </div>
+                  </label>
+                  <label>
+                    <span>Secondary Color</span>
+                    <div class="color-input-wrapper">
+                      <input
+                        [(ngModel)]="themeService.customSecondary"
+                        type="color"
+                        class="color-input"
+                      />
+                      <input
+                        [ngModel]="themeService.customSecondary()"
+                        (ngModelChange)="themeService.customSecondary.set($event)"
+                        type="text"
+                        class="color-text"
+                      />
+                    </div>
+                  </label>
+                </div>
+                <div
+                  class="custom-preview-box"
+                  [style.background]="
+                    'linear-gradient(135deg, ' +
+                    themeService.customPrimary() +
+                    ' 0%, ' +
+                    themeService.customSecondary() +
+                    ' 100%)'
+                  "
+                ></div>
+              </div>
+              <button class="apply-btn" (click)="applyCustomTheme()">Apply Custom Theme</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
